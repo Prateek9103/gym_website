@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink-950 text-neutral-200 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(220, 192, 99, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 30%, rgba(220, 192, 99, 0.04), transparent);
+    background-attachment: fixed;
+  }
+  ::selection {
+    @apply bg-gold-300 text-ink-950;
+  }
+  /* Refined scrollbar */
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { @apply bg-ink-900; }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gold-700; }
+}
+
+@layer components {
+  /* Typography */
+  .display {
+    @apply font-display tracking-tight;
+  }
+  .eyebrow {
+    @apply text-gold-400 font-medium uppercase tracking-[0.4em] text-xs;
+  }
+
+  /* Section frame */
+  .section {
+    @apply mx-auto max-w-7xl px-6 py-24 md:py-32;
+  }
+
+  /* Premium buttons */
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center rounded-sm bg-gold-gradient px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-ink-950 shadow-gold transition-all duration-300 hover:shadow-gold-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold-300 focus:ring-offset-2 focus:ring-offset-ink-950;
+    background-size: 200% 100%;
+  }
+  .btn-gold:hover { animation: shimmer 1.5s linear; }
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center rounded-sm border border-gold-400/30 bg-transparent px-8 py-3.5 text-xs font-bold uppercase tracking-[0.2em] text-gold-200 transition-all duration-300 hover:border-gold-300 hover:bg-gold-300/5 hover:text-gold-100;
+  }
+
+  /* Gold underline link */
+  .link-gold {
+    @apply relative inline-block text-neutral-300 transition hover:text-gold-200;
+  }
+  .link-gold::after {
+    content: '';
+    @apply absolute left-0 -bottom-1 h-px w-0 bg-gold-gradient transition-all duration-500;
+  }
+  .link-gold:hover::after { @apply w-full; }
+
+  /* Premium card with hairline gold border */
+  .card {
+    @apply relative rounded-md border border-white/5 bg-ink-900/60 backdrop-blur-sm transition-all duration-500;
+    background-image: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+  }
+  .card:hover {
+    @apply border-gold-400/30 -translate-y-1 shadow-gold-sm;
+  }
+
+  /* Section title with gold accent line */
+  .section-title {
+    @apply display text-4xl md:text-6xl lg:text-7xl text-neutral-50;
+  }
+  .section-title .accent {
+    @apply italic text-transparent bg-clip-text bg-gold-gradient;
+  }
+
+  /* Decorative gold divider */
+  .gold-divider {
+    @apply mx-auto h-px w-24 bg-gold-gradient;
+  }
+
+  /* Glass panel */
+  .glass {
+    @apply bg-ink-900/50 backdrop-blur-xl border border-white/5;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    @apply opacity-0 translate-y-6 transition-all duration-1000;
+  }
+  .reveal.visible {
+    @apply opacity-100 translate-y-0;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-gold-gradient {
+    @apply text-transparent bg-clip-text bg-gold-gradient;
+  }
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(to right, black 70%, transparent 100%);
+            mask-image: linear-gradient(to right, black 70%, transparent 100%);
+  }
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  /* 3D scene support */
+  .perspective-1000 { perspective: 1000px; }
+  .perspective-2000 { perspective: 2000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+
+  /* Outlined text */
+  .text-stroke {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+  }
+  .text-stroke-gold {
+    -webkit-text-stroke: 1px rgba(220, 192, 99, 0.25);
+    color: transparent;
+  }
+  .text-stroke-gold-strong {
+    -webkit-text-stroke: 1.5px rgba(220, 192, 99, 0.55);
+    color: transparent;
+  }
+
+  /* Custom cursor modes */
+  .cursor-hover,
+  .cursor-hover * { cursor: none; }
+  @media (hover: none) {
+    .cursor-hover, .cursor-hover * { cursor: auto; }
+  }
+
+  /* Gold edge glow used by tilt cards */
+  .gold-edge {
+    position: relative;
+  }
+  .gold-edge::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(220, 192, 99, 0.6), rgba(220, 192, 99, 0));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  .gold-edge:hover::after { opacity: 1; }
+
+  /* Specular highlight that follows the cursor on a tilt card */
+  .tilt-specular {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      400px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(220, 192, 99, 0.18),
+      transparent 40%
+    );
+  }
+  .tilt-card:hover .tilt-specular { opacity: 1; }
+
+  /* Hairline that draws in on input focus */
+  .focus-underline {
+    position: relative;
+  }
+  .focus-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #dcc063, #94722d);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .focus-underline:focus-within::after { transform: scaleX(1); }
+
+  /* Native range thumb polish */
+  input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 2px;
+    background: transparent;
+  }
+  input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: #dcc063;
+    border: 2px solid #0d0b08;
+    box-shadow: 0 0 0 1px rgba(220, 192, 99, 0.4), 0 0 18px rgba(220, 192, 99, 0.35);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  input[type='range']::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  input[type='range']::-moz-range-thumb {
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: #dcc063;
+    border: 2px solid #0d0b08;
+    box-shadow: 0 0 0 1px rgba(220, 192, 99, 0.4), 0 0 18px rgba(220, 192, 99, 0.35);
+    cursor: pointer;
+  }
+
+  /* Reduce motion: respect user preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
